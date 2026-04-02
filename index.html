@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Bites - Premium Food & Drinks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Dark Foodie Palette */
+            --bg-dark: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --neon-cyan: #00f5ff;
+            --neon-pink: #ff00ff;
+            --neon-lime: #39ff14;
+            --gold-accent: #ffd700;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glow-cyan: 0 0 30px rgba(0, 245, 255, 0.6);
+            --glow-pink: 0 0 30px rgba(255, 0, 255, 0.5);
+            --glow-lime: 0 0 30px rgba(57, 255, 20, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, var(--neon-cyan) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, var(--neon-pink) 0%, transparent 50%),
+                radial-gradient(circle at 40% 90%, var(--neon-lime) 0%, transparent 50%);
+            opacity: 0.3;
+            animation: bgFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            33% { transform: scale(1.05) rotate(120deg); opacity: 0.4; }
+            66% { transform: scale(1.02) rotate(240deg); opacity: 0.35; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(25px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(4.5rem, 15vw, 9rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink), var(--neon-lime));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite, glowPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.8)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 0, 255, 0.8)); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 4vw, 2.2rem);
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 1.5rem 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-btn-primary {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-lime));
+            box-shadow: var(--glow-cyan);
+        }
+
+        .cta-btn-secondary {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 245, 255, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .menu-category {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-lime));
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .menu-category:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-category:hover {
+            transform: translateY(-12px);
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .menu-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .menu-category h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-cyan);
+        }
+
+        .menu-items {
+            list-style: none;
+        }
+
+        .menu-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            padding-left: 1rem;
+            color: var(--neon-lime);
+        }
+
+        .menu-price {
+            float: right;
+            font-weight: 700;
+            color: var(--gold-accent);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image i {
+            font-size: 12rem;
+            color: var(--neon-pink);
+            filter: drop-shadow(var(--glow-pink));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .contact-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--glow-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+        .contact-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .contact-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--neon-cyan);
+        }
+
+        .contact-form {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.3rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 16px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.4s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-lime));
+            color: #000;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* Social Grid */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--glow-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+        .social-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                padding: 5rem 5%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" onclick="scrollToSection('home')">Neon Bites</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" onclick="scrollToSection('home')">Home</a></li>
+                <li><a href="#menu" class="nav-link" onclick="scrollToSection('menu')">Menu</a></li>
+                <li><a href="#about" class="nav-link" onclick="scrollToSection('about')">About</a></li>
+                <li><a href="#contact" class="nav-link" onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero fade-in-up">
+        <div style="max-width: 900px; padding: 0 2rem;">
+            <h1>Neon Bites</h1>
+            <p class="hero-subtitle">Premium food & drinks with a glowing twist. Experience flavors that light up your night.</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="cta-btn cta-btn-primary" onclick="scrollToSection('menu')">
+                    <i class="fas fa-utensils"></i> Explore Menu
+                </a>
+                <a href="#contact" class="cta-btn cta-btn-secondary" onclick="scrollToSection('contact')">
+                    <i class="fas fa-phone"></i> Order Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section fade-in-up">
+        <h2 class="section-title">Our Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <i class="fas fa-drumstick-bite menu-icon" style="color: var(--neon-pink);"></i>
+                <h3>Signature Bites</h3>
+                <ul class="menu-items">
+                    <li class="menu-item">Truffle Chicken Wings <span class="menu-price">₱350</span></li>
+                    <li class="menu-item">Neon Garlic Shrimp <span class="menu-price">₱420</span></li>
+                    <li class="menu-item">Loaded Nachos <span class="menu-price">₱280</span></li>
+                    <li class="menu-item">Cheeseburger Sliders <span class="menu-price">₱320</span></li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <i class="fas fa-cocktail menu-icon" style="color: var(--neon-cyan);"></i>
+                <h3>Premium Drinks</h3>
+                <ul class="menu-items">
+                    <li class="menu-item">Electric Mojito <span class="menu-price">₱250</span></li>
+                    <li class="menu-item">Neon Margarita <span class="menu-price">₱280</span></li>
+                    <li class="menu-item">Cyber Espresso Martini <span class="menu-price">₱320</span></li>
+                    <li class="menu-item">Glow Tonic <span class="menu-price">₱220</span></li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <i class="fas fa-pizza-slice menu-icon" style="color: var(--neon-lime);"></i>
+                <h3>Quick Bites</h3>
+                <ul class="menu-items">
+                    <li class="menu-item">Loaded Fries <span class="menu-price">₱220</span></li>
+                    <li class="menu-item">Chicken Quesadilla <span class="menu-price">₱290</span></li>
+                    <li class="menu-item">Onion Rings <span class="menu-price">₱180</span></li>
+                    <li class="menu-item">Mozzarella Sticks <span class="menu-price">₱240</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in-up">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 style="font-family: 'Orbitron', monospace; font-size: 2.8rem; margin-bottom: 2rem; color: var(--neon-cyan);">
+                    Neon Nights, Bold Flavors
+                </h3>
+                <p>Neon Bites was born from a passion for bold flavors and vibrant nightlife. We craft every dish and drink with premium ingredients and creative presentation that lights up your senses.</p>
+                <p>From our signature neon cocktails to mouthwatering appetizers, every item is designed to create unforgettable moments. Join us for food and drinks that glow as bright as your night.</p>
+                <div style="margin-top: 2rem; font-size: 1.2rem; opacity: 0.9;">
+                    Open 7 days a week • 5PM - 2AM
+                </div>
+            </div>
+            <div class="about-image">
+                <i class="fas fa-drumstick-bite"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section fade-in-up">
+        <div class="contact-container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="social-grid">
+                <a href="https://www.instagram.com/djamm.g?igsh=amM1eTExcW9sZGw1" class="social-card" target="_blank">
+                    <i class="fab fa-instagram social-icon"></i>
+                    <h3>Instagram</h3>
+                    <p>@djamm.g</p>
+                </a>
+                <a href="https://www.facebook.com/share/1DkcPB6bZ3/" class="social-card" target="_blank">
+                    <i class="fab fa-facebook-f social-icon"></i>
+                    <h3>Facebook</h3>
+                    <p>Neon Bites</p>
+                </a>
+                <a href="mailto:djamhyrengujo@gmail.com" class="social-card">
+                    <i class="fas fa-envelope social-icon"></i>
+                    <h3>Email</h3>
+                    <p>djamhyrengujo@gmail.com</p>
+                </a>
+                <a href="tel:+639352388001" class="social-card">
+                    <i class="fas fa-phone social-icon"></i>
+                    <h3>Phone</h3>
+                    <p>0935 238 8001</p>
+                </a>
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom: 2rem; color: var(--neon-cyan);">Send us a message</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="Your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Reservations, orders, or questions..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.querySelectorAll('.section, .hero').forEach(section => {
+                section.classList.remove('visible');
+            });
+            
+            const target = document.getElementById(sectionId);
+            target.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => target.classList.add('visible'), 300);
+            
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Form handling
+        function handleSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.form-submit');
+            const original = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('✨ Message sent successfully! We\'ll respond within 24 hours. Thank you! 🍹');
+                form.reset();
+                submitBtn.innerHTML = original;
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(15, 15, 35, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(15, 15, 35, 0.95)';
+            }
+        });
+
+        // Initialize
+        scrollToSection('home');
+    </script>
+</body>
+</html>
